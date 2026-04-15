@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYLRK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #7EB8DA 0%, #4A90A4 30%, #1A1A2E 70%, #000000 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            background: white;
+            color: black;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .cart-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .currency {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: 80px;
+            font-weight: 700;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            opacity: 0.8;
+        }
+
+        /* Floating Products */
+        .products-container {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+            min-height: 800px;
+        }
+
+        .product-float {
+            position: absolute;
+            background: transparent;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-float:hover {
+            transform: scale(1.05);
+        }
+
+        .product-float img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+        }
+
+        .product-float:nth-child(1) { top: 5%; left: 10%; width: 280px; }
+        .product-float:nth-child(2) { top: 8%; right: 15%; width: 300px; }
+        .product-float:nth-child(3) { top: 35%; left: 5%; width: 320px; }
+        .product-float:nth-child(4) { top: 40%; right: 8%; width: 260px; }
+        .product-float:nth-child(5) { top: 65%; left: 20%; width: 290px; }
+        .product-float:nth-child(6) { top: 70%; right: 12%; width: 270px; }
+
+        /* Product Detail Section */
+        .product-detail {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 450px;
+            height: 100vh;
+            background: rgba(255,255,255,0.95);
+            color: black;
+            z-index: 2000;
+            padding: 40px;
+            overflow-y: auto;
+            transition: right 0.4s ease;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+        }
+
+        .product-detail.active {
+            right: 0;
+        }
+
+        .close-detail {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.1);
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 400px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .detail-price {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .detail-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Product Options */
+        .option-group {
+            margin-bottom: 25px;
+        }
+
+        .option-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .color-swatch.active {
+            border-color: black;
+            box-shadow: 0 0 0 2px white, 0 0 0 4px black;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            min-width: 50px;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .size-btn:hover, .size-btn.active {
+            background: black;
+            color: white;
+            border-color: black;
+        }
+
+        .shipping-badge {
+            display: inline-block;
+            background: black;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 20px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .add-to-cart:hover {
+            background: #333;
+        }
+
+        /* Cookie Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            color: black;
+            padding: 20px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 400px;
+            z-index: 3000;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .cookie-text {
+            margin-bottom: 15px;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cookie-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid black;
+        }
+
+        .cookie-btn.reject {
+            background: white;
+            color: black;
+        }
+
+        .cookie-btn.accept {
+            background: black;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 50px; }
+            .nav { padding: 15px 20px; }
+            .product-detail { width: 100%; right: -100%; }
+            .products-container { padding: 20px; }
+            .product-float {
+                position: relative;
+                width: 100% !important;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-left">
+            <a href="#" class="logo">SKYLRK</a>
+            <div class="cart-btn">0 +</div>
+        </div>
+        <div class="nav-right">
+            <div class="currency">[ $USD ]</div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">SKYLRK</h1>
+            <p class="hero-subtitle">PREMIUM STREETWEAR</p>
+        </div>
+    </section>
+
+    <!-- Floating Products -->
+    <div class="products-container">
+        <div class="product-float" onclick="openDetail('Hoodie Gray', 180, 'gray')">
+            <div style="width: 100%; height: 350px; background: linear-gradient(145deg, #e0e0e0, #c0c0c0); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div style="font-size: 80px;">👕</div>
+                <div style="margin-top: 20px; font-weight: 600;">Gray Hoodie</div>
+                <div style="color: rgba(0,0,0,0.5);">$180</div>
+            </div>
+        </div>
+
+        <div class="product-float" onclick="openDetail('Olive Sunglasses', 120, 'olive')">
+            <div style="width: 100%; height: 200px; background: linear-gradient(145deg, #6b8c42, #4a6b2f); border-radius: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div style="font-size: 60px;">🕶️</div>
+            </div>
+            <div style="margin-top: 10px; text-align: center; font-weight: 600;">Olive Sunglasses</div>
+            <div style="text-align: center; color: rgba(255,255,255,0.7);">$120</div>
+        </div>
+
+        <div class="product-float" onclick="openDetail('Pink Hoodie', 180, 'pink')">
+            <div style="width: 100%; height: 350px; background: #FFB6C1; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div style="font-size: 80px;">👕</div>
+                <div style="margin-top: 20px; color: black; font-weight: 600;">Pink Hoodie</div>
+                <div style="color: rgba(0,0,0,0.5);">$180</div>
+            </div>
+        </div>
+
+        <div class="product-float" onclick="openDetail('Denim Shorts', 180, 'denim')">
+            <div style="width: 100%; height: 300px; background: linear-gradient(145deg, #5B8EC9, #3D6B9C); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div style="font-size: 70px;">🩳</div>
+                <div style="margin-top: 20px; font-weight: 600;">Denim Shorts</div>
+                <div style="color: rgba(255,255,255,0.8);">$180</div>
+            </div>
+        </div>
+
+        <div class="product-float" onclick="openDetail('Black Hoodie', 180, 'black')">
+            <div style="width: 100%; height: 350px; background: linear-gradient(145deg, #2a2a2a, #1a1a1a); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div style="font-size: 80px;">👕</div>
+                <div style="margin-top: 20px; font-weight: 600;">Black Hoodie</div>
+                <div style="color: rgba(255,255,255,0.7);">$180</div>
+            </div>
+        </div>
+
+        <div class="product-float" onclick="openDetail('Pattern Sweater', 200, 'pattern')">
+            <div style="width: 100%; height: 320px; background: linear-gradient(45deg, #ffffff 25%, #000000 25%, #000000 50%, #ffffff 50%, #ffffff 75%, #000000 75%); background-size: 20px 20px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div style="font-size: 70px;">👔</div>
+                <div style="margin-top: 20px; color: black; font-weight: 700; background: white; padding: 5px 15px; border-radius: 10px;">Pattern</div>
+            </div>
+            <div style="margin-top: 10px; text-align: center; font-weight: 600;">Zebra Sweater</div>
+            <div style="text-align: center; color: rgba(255,255,255,0.7);">$200</div>
+        </div>
+    </div>
+
+    <!-- Product Detail Panel -->
+    <div class="product-detail" id="productDetail">
+        <button class="close-detail" onclick="closeDetail()">×</button>
+        <div class="detail-image">
+            <div id="detailEmoji" style="font-size: 150px;">👕</div>
+        </div>
+        <h2 class="detail-title" id="detailTitle">PRODUCT NAME</h2>
+        <p class="detail-price" id="detailPrice">$180.00</p>
+        <p class="detail-desc">Premium quality garment made in the USA. Features adjustable drawstring waist, reinforced stitching, and signature SKYLRK branding.</p>
+        
+        <div class="option-group">
+            <label class="option-label">COLOR [ SELECT ]</label>
+            <div class="color-options">
+                <div class="color-swatch active" style="background: #e0e0e0;" onclick="selectColor(this)"></div>
+                <div class="color-swatch" style="background: #FFB6C1;" onclick="selectColor(this)"></div>
+                <div class="color-swatch" style="background: #2a2a2a;" onclick="selectColor(this)"></div>
+            </div>
+        </div>
+
+        <div class="option-group">
+            <label class="option-label">SIZE [ S ]</label>
+            <div class="size-options">
+                <button class="size-btn">XS</button>
+                <button class="size-btn active">S</button>
+                <button class="size-btn">M</button>
+                <button class="size-btn">L</button>
+                <button class="size-btn">XL</button>
+                <button class="size-btn">2XL</button>
+            </div>
+        </div>
+
+        <div class="shipping-badge">READY TO SHIP.</div>
+
+        <button class="add-to-cart" onclick="addToCart()">
+            <span>ADD TO CART</span>
+            <span id="cartPrice">$180.00</span>
+        </button>
+    </div>
+
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <p class="cookie-text">WE USE COOKIES TO ENSURE YOU GET THE BEST EXPERIENCE ON OUR WEBSITE.</p>
+        <div class="cookie-buttons">
+            <button class="cookie-btn reject" onclick="closeCookie()">REJECT ALL</button>
+            <button class="cookie-btn accept" onclick="closeCookie()">ACCEPT ALL</button>
+        </div>
+    </div>
+
+    <script>
+        let cartCount = 0;
+        
+        function openDetail(name, price, type) {
+            document.getElementById('productDetail').classList.add('active');
+            document.getElementById('detailTitle').textContent = name.toUpperCase();
+            document.getElementById('detailPrice').textContent = '$' + price + '.00';
+            document.getElementById('cartPrice').textContent = '$' + price + '.00';
+            
+            const emojis = {
+                'gray': '👕', 'pink': '👕', 'black': '👕',
+                'olive': '🕶️', 'denim': '🩳', 'pattern': '👔'
+            };
+            document.getElementById('detailEmoji').textContent = emojis[type] || '👕';
+        }
+
+        function closeDetail() {
+            document.getElementById('productDetail').classList.remove('active');
+        }
+
+        function closeCookie() {
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+
+        function selectColor(el) {
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        function addToCart() {
+            cartCount++;
+            document.querySelector('.cart-btn').textContent = cartCount + ' +';
+            closeDetail();
+            alert('Added to cart!');
+        }
+
+        // Floating animation
+        document.querySelectorAll('.product-float').forEach((el, i) => {
+            el.style.animation = `float ${3 + i * 0.5}s ease-in-out infinite`;
+        });
+
+        // Add keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-15px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
